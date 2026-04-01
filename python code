@@ -1,0 +1,11 @@
+class Solution:
+    def firstRepeated(self, arr):
+        seen = set()
+        
+        for i in range(len(arr) - 1, -1, -1):
+            if arr[i] in seen:
+                ans = i
+            else:
+                seen.add(arr[i])
+        
+        return ans + 1 if 'ans' in locals() else -1
